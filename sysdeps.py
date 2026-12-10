@@ -28,14 +28,18 @@ def clear():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def gracefulShutdown(sig, frame):
-    clear()
+    Screen.CLEAR()
     if key.keyboardInterruptBehaviour == key.ExitBehaviours.NORMQUIT:
         sys.exit("PythOS has been quit.")
+    elif key.keyboardInterruptBehaviour == key.ExitBehaviours.SQUIT:
+        sys.exit("")
+    elif key.keyboardInterruptBehaviour == key.ExitBehaviours.FORCEQUIT:
+        sys.exit("PythOS has been quit.")
     else:
-        stopCode("unknownInterruptBehaviour", "kbdhndlr", "The interrupt behaviour specidied id unknown to the system. Perhaps you need to update?")
+        stopCode("unknownInterruptBehaviour", "kbdhndlr", "The interrupt behaviour specified is unknown to the system. Perhaps you need to update?")
 
 def stopCode(errorcode, origin, description):
-    clear()
+    Screen.CLEAR()
     key.keyboardInterruptBehaviour = key.ExitBehaviours.NORMQUIT
     input(f"""{Fore.RED}ERROR!{Style.RESET}
 PythOS ran into a critical error and can't recover.
@@ -44,8 +48,8 @@ PythOS ran into a critical error and can't recover.
  Error Code: {errorcode}
 Description: {description}
 
-Press ENTER to quit the program.
-{Style.DIM}Note: You can press {keyboardInterruptCombo} to quit PythOS, although your work will NOT be saved.""")
+Press {key.SysKey.CONTINUE} to quit the program.
+{Style.DIM}Note: You can press {key.SysKey.EXIT} to quit PythOS, although your work will NOT be saved.""")
 
 # Register the SIGINT signal (Ctrl+C) handler
 signal.signal(signal.SIGINT, gracefulShutdown)
