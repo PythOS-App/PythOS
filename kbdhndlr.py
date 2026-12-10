@@ -7,16 +7,6 @@ class ExitBehaviours:
 
 keyboardInterruptBehaviour = ExitBehaviours.NORMQUIT
 
-if platform.system() == "Darwin":
-    continueKey = "Return"
-else:
-    continueKey = "Enter"
-
-if platform.system() == "Darwin":
-    keyboardInterruptCombo = "⌘C"
-else:
-    keyboardInterruptCombo = "Ctrl-C"
-
 class SysKey:
-    EXIT      = keyboardInterruptCombo
-    CONTINUE  = continueKey
+    EXIT      = "⌘C" if platform.system() == "Darwin" else "^C"
+    CONTINUE  = "Return" if platform.system() == "Darwin" else "Enter"
