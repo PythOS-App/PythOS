@@ -1,9 +1,10 @@
 import platform
 
 class ExitBehaviours:
-    NORMQUIT   = "normalQuit"
-    SQUIT      = "suppressedQuit"
-    DEVCONSOLE = "console"
+    NORMQUIT   = 0
+    SQUIT      = 1
+    FORCEQUIT  = 2
+    DEVCONSOLE = 10
 
 keyboardInterruptBehaviour = ExitBehaviours.NORMQUIT
 
