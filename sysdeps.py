@@ -6,6 +6,12 @@ import os
 from ftxtdeps import *
 import kbdhndlr as key
 
+def sysver():
+    scriptDir = os.path.dirname(os.path.abspath(__file__))
+    sysverPath = os.path.join(scriptDir, "sysver.txt")
+    with open(sysverPath, "r", encoding="utf-8") as file:
+            return file.read()
+
 # Deprecated, moved to kbdhndlr
 
 if platform.system() == "Darwin":

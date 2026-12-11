@@ -12,3 +12,4 @@ def getFileDir(file=None):
         return os.path.join(scriptDir, file)
     else:
         return scriptDir
+

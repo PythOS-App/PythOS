@@ -2,10 +2,10 @@ import sysdeps as sysd
 import appdeps as appd
 import ftxtdeps as ftd
 import importlib
+import devtools
 
 appList = appd.openList()
 appCmds = []
-
 
 cmdLineRunning = True
 while cmdLineRunning:
@@ -27,6 +27,10 @@ while cmdLineRunning:
                 app.appLoop()
             except Exception:
                 sysd.stopCode("63-72-75-6E", "app_launch_error", f"The app '{appSelection}' could not be launched.")
+    elif appSelection == "dev":
+        ftd.Screen.CLEAR()
+        devtools.console()
+
     else:
         sysd.stopCode("63-72-75-6E", "cmd_unknown", "That command is not recognized. Please select a valid app from the list.")
     
