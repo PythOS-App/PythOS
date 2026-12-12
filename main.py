@@ -4,11 +4,11 @@ import ftxtdeps as ftd
 import importlib
 import devtools
 
-appList = appd.openList()
-appCmds = []
-
 cmdLineRunning = True
 while cmdLineRunning:
+    appList = appd.openList()
+    appCmds = []
+
     ftd.Screen.CLEAR()
     print("What app do you want to launch?")
     for index, (key, value) in enumerate(appList.items(), start = 1):
