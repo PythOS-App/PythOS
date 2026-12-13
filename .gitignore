@@ -1,1 +1,43 @@
-*.pyc
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+*.wheel
+
+# Testing & coverage
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+
+# Type checking & linters
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDEs & OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
