@@ -59,13 +59,13 @@ class Cursor:
 class Screen:
     @staticmethod
     def CLEAR():
-        print("\x1b[2J\x1b[H", end="") # Clears screen and moves cursor to home position
+        print("\x1b[3J\x1b[2J\x1b[H", end="", flush=True)
     @staticmethod
     def CLRSCRL():
-        print("\x1b[3J", end="")
+        print("\x1b[3J", end="", flush=True)       # Added flush=True
     @staticmethod
     def CLRLINE():
-        print("\x1b[2K\r", end="")  # Clears the current line and returns cursor to start of line
+        print("\x1b[2K\r", end="", flush=True)     # Added flush=True
 
 class FancyStreamWrapper:
     # A proxy stream that intercepts standard prints to inject resets. 
