@@ -1,7 +1,8 @@
-# The *fancy* text dependency
+# Fancy Text Library
+# by @captainawsomejnr
+# Original at captainawesomejnr/fancytextlib GitHub repo
 
 import sys
-import os
 
 class Fore:
     BLACK   = "\x1b[30m"
@@ -27,22 +28,38 @@ class Style:
     BOLD       = "\x1b[1m"
     DIM        = "\x1b[2m"     # The dim/faint code
     NORMAL     = "\x1b[22m"    # Turns off ONLY Bold and Dim (leaves colors alone)
+
+    ITALIC     = "\x1b[3m"
+    STRAIGHT   = "\x1b[23m"    # Turns off ONLY Italic (leaves colors alone)
+
+    UNDERLINE  = "\x1b[4m"
+    NOUNDER    = "\x1b[24m"    # Turns off ONLY Underline (leaves colors alone)
+
+    BLINK      = "\x1b[5m"     # The blink code
+    NOBLINK    = "\x1b[25m"    # Turns off ONLY Blink (leaves colors alone)
+
+    INVERSE    = "\x1b[7m"     # Swaps foreground and background colors
+    NOINVERSE  = "\x1b[27m"    # Turns off ONLY Inverse (leaves colors alone)
+
+    HIDE       = "\x1b[8m"     # Hides text (useful for passwords)
+    SHOW       = "\x1b[28m"    # Reveals hidden text (useful for most text)
+
+    STRIKE     = "\x1b[9m"     # Turns off strikethrough
+    UNSTRIKE   = "\x1b[29m"    # Turns off strikethrough
+    
     RESET      = "\x1b[0m"     # Turns off EVERYTHING (colors + fonts)
 
-
-
+class Cursor:
+    UP       = "\x1b[1A"  # Moves cursor up one line
+    DOWN     = "\x1b[1B"  # Moves cursor down one line
+    RIGHT    = "\x1b[1C"  # Moves cursor right one column
+    LEFT     = "\x1b[1D"  # Moves cursor left one column
+    HOME     = "\x1b[H"   # Moves cursor to home position (top-left corner)
+    END      = "\x1b[F"   # Moves cursor to end position (bottom-left corner)
 class Screen:
-    @staticmethod
-    def clear():
-        # 'nt' means Windows, 'posix' covers Linux and macOS
-        os.system('cls' if os.name == 'nt' else 'clear')
-    @staticmethod
-    def clrScrl():
-        # Clears scrollback buffer
-        print("\x1b[3J")
-    CLEAR   = clear
-    CLRSCRL = clrScrl
-    DELCHAR = "\x1b[P"
+    CLEAR   = print("\x1b[2J\x1b[H")  # Clears screen and moves cursor to home position
+    CLRSCRL = print("\x1b[3J")
+    CLRLINE = print("\x1b[2K\r")  # Clears the current line and returns cursor to start of line
 
 class FancyStreamWrapper:
     # A proxy stream that intercepts standard prints to inject resets. 
