@@ -1,52 +1,134 @@
-import templates
+import ast
 import ftxtdeps as ftd
-import simpsymb as ss
+import math
+import operator
+import time
+
+# Supported operators mapped to their Python functions
+OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,  # Integer division (//)
+    ast.Mod: operator.mod,            # Modulo (%)
+    ast.Pow: operator.pow,            # Indices (** or ^)
+    ast.USub: operator.neg,           # Negative numbers (e.g., -5)
+    ast.UAdd: operator.pos,           # Positive numbers (e.g., +5)
+}
+
+# Safe allow-list of mathematical functions
+FUNCTIONS = {
+    "sqrt": math.sqrt,
+    "sin": math.sin,
+    "cos": math.cos,
+    "tan": math.tan,
+    "asin": math.asin,
+    "acos": math.acos,
+    "atan": math.atan,
+    "log": math.log10,      # Base-10 logarithm
+    "ln": math.log,         # Natural logarithm
+    "abs": abs,
+    "round": round,
+    "ceil": math.ceil,
+    "floor": math.floor,
+    "rad": math.radians,    # Degrees -> Radians (useful for sin/cos)
+    "deg": math.degrees,    # Radians -> Degrees
+}
+
+# Safe allow-list of mathematical constants
+CONSTANTS = {
+    "pi": math.pi,
+    "e": math.e,
+    "tau": math.tau,
+}
+
+def evaluate_node(node):
+    # Recursively evaluates an AST node following BIDMAS rules.
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return node.value
+
+    elif isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
+        left = evaluate_node(node.left)
+        right = evaluate_node(node.right)
+        return OPERATORS[type(node.op)](left, right)
+
+    elif isinstance(node, ast.UnaryOp) and type(node.op) in OPERATORS:
+        operand = evaluate_node(node.operand)
+        return OPERATORS[type(node.op)](operand)
+
+    # Handle mathematical constants (e.g., pi, e)
+    elif isinstance(node, ast.Name):
+        func_name = node.id.lower()
+        if func_name in CONSTANTS:
+            return CONSTANTS[func_name]
+        raise ValueError(f"Unknown constant: '{node.id}'")
+
+    # Handle mathematical function calls (e.g., sqrt(16), sin(pi / 2))
+    elif isinstance(node, ast.Call):
+        # Ensure it's a direct function call (like sqrt(x)) and not an attribute (like os.system())
+        if not isinstance(node.func, ast.Name):
+            raise ValueError("Invalid function call.")
+        
+        func_name = node.func.id.lower()
+        if func_name not in FUNCTIONS:
+            raise ValueError(f"Unsupported function: '{node.func.id}'")
+        
+        # Disallow keyword arguments (e.g., round(x, ndigits=2)) for simplicity and safety
+        if node.keywords:
+            raise ValueError("Keyword arguments are not supported.")
+
+        # Evaluate each argument inside the parentheses recursively
+        args = [evaluate_node(arg) for arg in node.args]
+        return FUNCTIONS[func_name](*args)
+
+    else:
+        raise ValueError("Unsupported operation or syntax.")
+
+def calculate(expression):
+    # Replace '^' with '**' so users can type indices either way
+    expression = expression.replace('^', '**')
+    # Parse the string into an AST (automatically handles BIDMAS)
+    tree = ast.parse(expression, mode='eval')
+    return evaluate_node(tree.body)
 
 def appLoop():
-    ftd.Screen.CLEAR()
-    CalcFirstNumber = input("Type in your first number: \n\n")
-    if not CalcFirstNumber.replace(".", "", 1).isdigit():
-        CalcFirstNumber = float('nan')
-
-    ftd.Screen.CLEAR()
-    CalcOperation = input(f"What operation would you like to use?\n\n+ = Addition\n- = Subtraction\n* = Multiplication\n/ = Division\n^ = Exponentiation\nrt = Root\n\n{CalcFirstNumber} ")
-    if CalcOperation == "rt":
-        CalcOperation = ss.Math.ROOT
-    elif CalcOperation not in ["+", "-", "*", "/", "^", ss.Math.ROOT]:
-        rerun = input("Error: Your calculation could not be processed. Press ENTER to continue.")
-        return
+    time.sleep(0.25)  # Give VS Code's terminal time to finish launching
     
-    ftd.Screen.CLEAR()
-    CalcSecondNumber = input(f"Type in the other number: \n\n{CalcFirstNumber} {CalcOperation} ")
-    if not CalcSecondNumber.replace(".", "", 1).isdigit():
-        CalcSecondNumber = float('nan')
+    while True:
+        ftd.Screen.CLEAR()
+        print(f"{ftd.Style.BOLD}PythOS Calculator{ftd.Style.RESET}")
+        print(f"{ftd.Style.DIM}Type 'exit' to close.{ftd.Style.RESET}\n")
+        
+        user_input = input("> ").strip()
+        
+        if user_input.lower() == 'exit':
+            ftd.Screen.CLEAR()
+            break
+        if not user_input:
+            continue
 
-    ftd.Screen.CLEAR()
-    if CalcOperation == "/" and CalcSecondNumber == 0:
-        print(CalcFirstNumber, "/ 0: Error processing (Could not divide by 0.)")
-    else:
         try:
-            if CalcOperation == "+":
-                print(CalcFirstNumber, "+", CalcSecondNumber, "=", float(CalcFirstNumber) + float(CalcSecondNumber))
-            elif CalcOperation == "-":
-                print(CalcFirstNumber, "-", CalcSecondNumber, "=", float(CalcFirstNumber) - float(CalcSecondNumber))
-            elif CalcOperation == "*":
-                print(CalcFirstNumber, "*", CalcSecondNumber, "=", float(CalcFirstNumber) * float(CalcSecondNumber))
-            elif CalcOperation == "/":
-                print(CalcFirstNumber, "/", CalcSecondNumber, "=", float(CalcFirstNumber) / float(CalcSecondNumber))
-            elif CalcOperation == "^":
-                print(CalcFirstNumber,"^",CalcSecondNumber, "=", float(CalcFirstNumber) ** float(CalcSecondNumber))
-            elif CalcOperation == ss.Math.ROOT:
-                print(f"{CalcFirstNumber}{ss.Math.ROOT}{CalcSecondNumber} = {float(CalcFirstNumber) ** (1 / float(CalcSecondNumber))}")
-            else:
-                rerun = input("Error: Your calculation could not be processed. Press ENTER to continue.")
-        except ValueError:
-            rerun = input("Error: Your calculation could not be processed. Press ENTER to continue.")
-
-    
-
-def appInfo():
-    return "Calculator"
+            result = calculate(user_input)
+            # Clean up tiny floating-point inaccuracies (e.g., sin(pi) -> 0 instead of 1.22e-16)
+            if isinstance(result, float) and math.isclose(result, round(result), abs_tol=1e-12):
+                result = round(result)
+            # Display whole numbers cleanly without '.0'
+            if isinstance(result, float) and result.is_integer():
+                result = int(result)
+                
+            print(f"= {result}\n")
+            input(f"{ftd.Style.DIM}Press Enter to continue...{ftd.Style.RESET}")
+            
+        except ZeroDivisionError:
+            input("Error: Cannot divide by zero. Press Enter...")
+        except OverflowError:
+            input("Error: Number too large to calculate. Press Enter...")
+        except ValueError as e:
+            # Catches both custom syntax/function errors and math domain errors (like sqrt(-1))
+            input(f"Error: {e}. Press Enter...")
+        except (SyntaxError, TypeError):
+            input("Error: Invalid mathematical expression. Press Enter...")
 
 if __name__ == "__main__":
     appLoop()
