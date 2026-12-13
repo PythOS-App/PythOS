@@ -57,9 +57,15 @@ class Cursor:
     HOME     = "\x1b[H"   # Moves cursor to home position (top-left corner)
     END      = "\x1b[F"   # Moves cursor to end position (bottom-left corner)
 class Screen:
-    CLEAR   = print("\x1b[2J\x1b[H")  # Clears screen and moves cursor to home position
-    CLRSCRL = print("\x1b[3J")
-    CLRLINE = print("\x1b[2K\r")  # Clears the current line and returns cursor to start of line
+    @staticmethod
+    def CLEAR():
+        print("\x1b[2J\x1b[H", end="") # Clears screen and moves cursor to home position
+    @staticmethod
+    def CLRSCRL():
+        print("\x1b[3J", end="")
+    @staticmethod
+    def CLRLINE():
+        print("\x1b[2K\r", end="")  # Clears the current line and returns cursor to start of line
 
 class FancyStreamWrapper:
     # A proxy stream that intercepts standard prints to inject resets. 
