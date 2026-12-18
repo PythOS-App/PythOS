@@ -8,10 +8,21 @@ data = {}
 log = {}
 
 def openLog():
-    with open(filePath, 'r', encoding='utf-8') as file:
-        # Load the JSON data into a Python variable
-        appList = json.load(file)
-        return appList
+    try:
+        with open(filePath, 'r', encoding='utf-8') as file:
+            # Load the JSON data into a Python variable
+            appList = json.load(file)
+            return appList
+    except FileNotFoundError:
+        # If the file doesn't exist, create it with an empty dictionary
+        with open(filePath, 'w', encoding='utf-8') as file:
+            json.dump({}, file)
+        return {}
+    except json.decoder.JSONDecodeError:
+        # If the file is corrupted or not valid JSON, reset it to an empty dictionary
+        with open(filePath, 'w', encoding='utf-8') as file:
+            json.dump({}, file)
+        return {}
 
 def saveLog():
     with open(filePath, "w") as file:
