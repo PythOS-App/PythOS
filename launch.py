@@ -93,15 +93,19 @@ if not failedImports == []:
 else:
     print("\n\x1b[32mAll modules imported successfully!\x1b[0m")
 
+time.sleep(1)  # Pause for a moment before proceeding
+import ftxtdeps as ftd
+ftd.Screen.CLEAR()
+
 import filemgmt
 settings = filemgmt.Settings()
 username = settings.get_entry("sys.usernamea").get("state")
 
 if username == None or username == "":
-    print("\x1b[31mError: No username found in settings. Please set a username in settings.json.\x1b[0m")
+    print(f"{ftd.Fore.RED}Error: No username found in settings. Please set a username in settings.json.{ftd.Style.RESET}")
     exit(1)
 
-print(f"\x1b[32mWelcome, {username}!\x1b[0m")
+print(f"{ftd.Style.BOLD}Welcome, {username}!{ftd.Style.NORMAL}")
 time.sleep(2)
 import run
 run.appLoop()
