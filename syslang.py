@@ -4,7 +4,7 @@ import json
 import os
 import templates
 import logdeps as log
-availableLanguages = ["en","zh","ru","de"]
+availableLanguages = ["en"]
 
 settingsPath = templates.getFileDir("settings.json")
 
@@ -46,22 +46,10 @@ def setLang(target_setting):
         
         print(f"{ftd.Style.BOLD}Set a new language:{ftd.Style.RESET}")
         print(f"{ftd.Style.BOLD if target_setting['state'] == 'en' else ''}1. English{ftd.Style.RESET}")
-        print(f"{ftd.Style.BOLD if target_setting['state'] == 'zh' else ''}2. 汉语{ftd.Style.RESET}")
-        print(f"{ftd.Style.BOLD if target_setting['state'] == 'ru' else ''}3. Русский{ftd.Style.RESET}")
-        print(f"{ftd.Style.BOLD if target_setting['state'] == 'de' else ''}4. Deutsch{ftd.Style.RESET}")
         new_value = input("Your selection: ").strip().lower()
 
         if new_value.startswith("1") or "en" in new_value:
             target_setting["state"] = "en"
-            success = True
-        elif new_value.startswith("2") or "zh" in new_value or "ch" in new_value:
-            target_setting["state"] = "zh"
-            success = True
-        elif new_value.startswith("3") or "ru" in new_value:
-            target_setting["state"] = "ru"
-            success = True
-        elif new_value.startswith("4") or "de" in new_value or "ge" in new_value:
-            target_setting["state"] = "de"
             success = True
         else:
             log.addEntry(2, "syslang", f"Invalid language selection: {new_value}")
