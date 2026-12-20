@@ -15,8 +15,11 @@ log.addEntry(0, "appinst", f"System modules defined: {sysmodules}")
 sysVerPath = templates.getFileDir("sysver.txt")
 log.addEntry(0, "appinst", f"System version path set to: {sysVerPath}")
 
-with open(sysVerPath, "r", encoding="utf-8") as file:
-    sysver = file.read()
+try:
+    with open(sysVerPath, "r", encoding="utf-8") as file:
+        sysver = file.read()
+except:
+    sysver = ""
 
 log.addEntry(0, "appinst", f"System version loaded: {sysver}")
 
