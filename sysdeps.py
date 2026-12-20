@@ -38,6 +38,7 @@ def gracefulShutdown(sig, frame):
     log.addEntry(1, "sysdeps", "Graceful shutdown initiated.")
     Screen.CLEAR()
     if key.keyboardInterruptBehaviour == key.ExitBehaviours.NORMQUIT:
+        log.addEntry(1, "sysdeps", "Normal quit initiated by user.")
         sys.exit("PythOS has been quit.")
     elif key.keyboardInterruptBehaviour == key.ExitBehaviours.SQUIT:
         sys.exit("")
@@ -48,7 +49,7 @@ def gracefulShutdown(sig, frame):
 
 def stopCode(errorcode, origin, description):
     Screen.CLEAR()
-    log.addEntry(4, "sysdeps", f"Critical error encountered. Origin: {origin}, Error Code: {errorcode}, Description: {description}")
+    log.addEntry(4, origin, f"Critical error encountered. Origin: {origin}, Error Code: {errorcode}, Description: {description}")
     key.keyboardInterruptBehaviour = key.ExitBehaviours.NORMQUIT
     input(f"""{Fore.RED}ERROR!{Style.RESET}
 PythOS ran into a critical error and can't recover.
