@@ -87,10 +87,18 @@ def appLoop():
                         selected_setting['state'] = new_value.lower() in ['true', '1', 'yes']
                     else:
                         selected_setting['state'] = new_value
+                        
                 
                 # 3. Passed settingsList here too
-                writeSettings(settingsList)
-                input(f"""\n{ftd.Fore.GREEN}{ftd.Style.BOLD}Updated successfully!{ftd.Style.RESET}\nPress Enter to continue...""")
+                if selected_setting['identifier'] == "sys.usernamea":
+                    if new_value == "":
+                        input(f"\n{ftd.Fore.YELLOW}{ftd.Style.BOLD}Username cannot be empty! Your input was not saved.{ftd.Style.RESET}\nPress Enter to continue...")
+                    else:
+                        writeSettings(settingsList)
+                        input(f"""\n{ftd.Fore.GREEN}{ftd.Style.BOLD}Updated successfully!{ftd.Style.RESET}\nPress Enter to continue...""")
+                else:
+                    writeSettings(settingsList)
+                    input(f"""\n{ftd.Fore.GREEN}{ftd.Style.BOLD}Updated successfully!{ftd.Style.RESET}\nPress Enter to continue...""")
                 
             else:
                 print(f"{ftd.Fore.RED + ftd.Style.BOLD}Invalid choice. Please pick a number from the list.{ftd.Style.RESET}")
