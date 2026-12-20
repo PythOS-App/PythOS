@@ -9,7 +9,7 @@ LOG_FILE = LOG_DIR / "pythos.log"
 # 2. Configure logging to write to logs/pythos.log
 logging.basicConfig(
     filename=LOG_FILE,
-    level=logging.DEBUG,
+    level=logging.WARNING,  # Default level; can be changed with changeLogLevel()
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
@@ -44,3 +44,10 @@ def changeLogLevel(level: int):
         return
 
     logging.getLogger().setLevel(log_level)
+
+def getLogLevel():
+    current_level = logging.getLogger().getEffectiveLevel()
+    for key, value in LEVEL_MAP.items():
+        if value == current_level:
+            return key
+    return None
