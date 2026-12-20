@@ -7,7 +7,7 @@ import templates
 # Instantiate the App manager so __init__ runs and loads applist.json
 appd = App()
 
-sysmodules = ["syslang", "appdeps", "ftxtdeps", "sysdeps"]
+sysmodules = ["syslang", "appdeps", "ftxtdeps", "sysdeps", "launch", "run", "anilib", "filemgmt", "kbdhndlr", "logdeps", "seteditd", "setup", "simpsymb", "templates"]
 
 sysVerPath = templates.getFileDir("sysver.txt")
 
