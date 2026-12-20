@@ -1,14 +1,30 @@
-from sysdeps import *
-from ftxtdeps import *
 import os
 import platform
 import tkinter as tk
 from tkinter import filedialog
 import zipfile
+import sys
+
+def clear():
+    print("\x1b[3J\x1b[2J\x1b[H", end="", flush=True)
+
+if platform.system() == "Darwin":
+    continueKey = "Return"
+else:
+    continueKey = "Enter"
+
+if platform.system() == "Darwin":
+    keyboardInterruptCombo = "⌘C"
+else:
+    keyboardInterruptCombo = "Ctrl-C"
+
+class SysKey:
+    END = keyboardInterruptCombo
+    GO  = continueKey
 
 def SetupStopCode(errorcode, origin, description):
     clear()
-    input(f"""{Fore.RED}ERROR!{Style.RESET}
+    input(f"""\x1b[31mERROR!\x1b[0m
 PythOS ran into a critical error and can't recover.
 
      Origin: {origin}
@@ -17,15 +33,14 @@ Description: {description}
 
 Press ENTER to quit Setup.""")
 
-with open("sysver.txt", "r", encoding="utf-8") as file:
-    sysver = file.read()
+sysver = "PythOS Alpha 2.0.0 beta-2"
 
 def banner(stage):
     if stage == 0:
-        print(f"""Pyth{Fore.BLUE}O{Fore.YELLOW}S{Style.RESET} Setup
+        print(f"""\x1b[0mPyth\x1b[34mO\x1b[33mS\x1b[0m Setup
 """)
     else:
-        print(f"""Pyth{Fore.BLUE}O{Fore.YELLOW}S{Style.RESET} Setup - Stage {stage}
+        print(f"""\x1b[0mPyth\x1b[34mO\x1b[33mS\x1b[0m Setup - Stage {stage}
 """)
 
 banner(0)
@@ -57,7 +72,7 @@ while validFolder == False:
         except KeyboardInterrupt:
             pass
     else:
-        print(f"{Fore.RED}User cancelled the folder selection.")
+        print(f"\x1b[31mUser cancelled the folder selection.")
         input(f"Press {SysKey.GO} to try again...")
 
 
