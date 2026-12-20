@@ -1,28 +1,32 @@
 
+try:
+    import time
+except ImportError:
+    print("Error: The 'time' module is required but could not be imported.")
+    exit(1)
 
+try:
+    from pathlib import Path
+except ImportError:
+    print("Error: The 'pathlib' module is required but could not be imported.")
+    exit(1)
 
-def checkImports(module: str):
+try:
+    import logdeps as log
+except ImportError:
+    print("Error: The 'logdeps' module is required but could not be imported.")
+    exit(1)
+
+def checkImports(module_name):
     try:
-        __import__(module)
-        return True
+        __import__(module_name)
+        log.addEntry(0, "launch", f"Module '{module_name}' imported successfully.")
     except ImportError:
-        failedImports.append(module)
-        return False
-
+        log.addEntry(4, "launch", f"Module '{module_name}' could not be imported.")
+        failedImports.append(module_name)
 failedImports = []
 
 def appLoop():
-    try:
-        import time
-    except ImportError:
-        print("Error: The 'time' module is required but could not be imported.")
-        exit(1)
-
-    try:
-        from pathlib import Path
-    except ImportError:
-        print("Error: The 'pathlib' module is required but could not be imported.")
-        exit(1)
 
     print("\x1b[3J\x1b[2J\x1b[H", end="", flush=True) # Clear the screen and move the cursor to the top-left corner
 
@@ -59,12 +63,15 @@ def appLoop():
             elif i == 8:
                 checkImports("logdeps")
             elif i == 9:
-                checkImports("run")
+                checkImports("pcli")
             elif i == 10:
                 checkImports("seteditd")
             elif i == 11:
                 if not Path("settings.json").exists():
                     failedImports.append("settings.json")
+                    log.addEntry(4, "launch", "File 'settings.json' could not be found.")
+                else:
+                    log.addEntry(0, "launch", "File 'settings.json' found successfully.")
             elif i == 12:
                 checkImports("settings")
             elif i == 13:
@@ -78,6 +85,9 @@ def appLoop():
             elif i == 17:
                 if not Path("sysver.txt").exists():
                     failedImports.append("sysver.txt")
+                    log.addEntry(4, "launch", "File 'sysver.txt' could not be found.")
+                else:
+                    log.addEntry(0, "launch", "File 'sysver.txt' found successfully.")
             elif i == 18:
                 checkImports("templates")
             
@@ -93,9 +103,11 @@ def appLoop():
         print("\n\x1b[31mThe following modules/files could not be imported or found. You may need to reinstall PythOS:\x1b[0m")
         for module in failedImports:
             print(f"- {module}")
+        log.addEntry(4, "launch", f"Failed imports/files: {', '.join(failedImports)}")
         exit(1)
     else:
         print("\n\x1b[32mAll modules imported successfully!\x1b[0m")
+        log.addEntry(1, "launch", "All modules imported successfully.")
 
     time.sleep(1)  # Pause for a moment before proceeding
     import ftxtdeps as ftd
@@ -106,17 +118,20 @@ def appLoop():
     username = settings.get_entry("sys.usernamea").get("state")
 
     if username == None or username == "":
+        log.addEntry(4, "launch", "No username found in settings.json.")
         print(f"{ftd.Fore.RED}Error: No username found in settings. Please set a username in settings.json.{ftd.Style.RESET}")
         exit(1)
 
     print(f"{ftd.Style.BOLD}Welcome, {username}!{ftd.Style.NORMAL}")
     time.sleep(2)
     if settings.get_entry("pgui.autorun").get("state") and settings.get_entry("pgui.activated").get("state"):
+        log.addEntry(1, "launch", "Launching PythOS GUI as per settings.")
         import pgui
         pgui.start()
     else:
-        import run
-        run.appLoop()
+        log.addEntry(1, "launch", "Launching PythOS CLI as per settings.")
+        import pcli
+        pcli.appLoop()
 
 if __name__ == "__main__":
     appLoop()
