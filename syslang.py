@@ -3,12 +3,14 @@ import ftxtdeps as ftd
 import json
 import os
 import templates
+import logdeps as log
 availableLanguages = ["en","zh","ru","de"]
 
 settingsPath = templates.getFileDir("settings.json")
 
 def importSettings():
     with open(settingsPath, "r", encoding="utf-8") as file:
+        log.addEntry(0, "syslang", f"Importing settings from {settingsPath}")
         appList = json.load(file)
         return appList
 
@@ -18,9 +20,12 @@ with open(settingsPath, "r", encoding="utf-8") as file:
 settingsList = importSettings()
 
 def get_setting_by_id(identifier, filename=settingsPath):
+    log.addEntry(0, "syslang", f"Retrieving setting with identifier: {identifier}")
     for item in settingsList:
         if item["identifier"] == identifier:
+            log.addEntry(0, "syslang", f"Setting found for identifier: {identifier}")
             return item
+    log.addEntry(2, "syslang", f"Setting not found for identifier: {identifier}")
     return None
 
 langEntry = get_setting_by_id("sys.language")
@@ -30,6 +35,7 @@ def currentlang():
 
 # Added target_setting parameter here
 def setLang(target_setting):
+    log.addEntry(0, "syslang", f"Setting language to: {target_setting['state'] if target_setting else 'default'}")
     if target_setting is None:
         return ""
         
@@ -58,16 +64,20 @@ def setLang(target_setting):
             target_setting["state"] = "de"
             success = True
         else:
+            log.addEntry(2, "syslang", f"Invalid language selection: {new_value}")
             sysd.stopCode("langUnknown", "sys", f"The language entered is not supported in PythOS {sysver}. Try upgrading your PythOS version.")
     
     return target_setting["state"]
 
 def langCheck():
     if langEntry is None:
+        log.addEntry(2, "syslang", "Language setting entry not found. Showing language selection menu.")
         setLang(langEntry)
     elif langEntry["state"] == "":
+        log.addEntry(2, "syslang", "Language setting is empty. Showing language selection menu.")
         setLang(langEntry)
     elif langEntry["state"] in availableLanguages:
-        pass
+        log.addEntry(0, "syslang", f"Language setting is valid: {langEntry['state']}")
     else:
+        log.addEntry(2, "syslang", f"Invalid language setting: {langEntry['state']}. Showing language selection menu.")
         setLang(langEntry)

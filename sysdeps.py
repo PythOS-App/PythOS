@@ -5,6 +5,7 @@ import time
 import os
 from ftxtdeps import *
 import kbdhndlr as key
+import logdeps as log
 
 def sysver():
     scriptDir = os.path.dirname(os.path.abspath(__file__))
@@ -34,6 +35,7 @@ def clear():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def gracefulShutdown(sig, frame):
+    log.addEntry(1, "sysdeps", "Graceful shutdown initiated.")
     Screen.CLEAR()
     if key.keyboardInterruptBehaviour == key.ExitBehaviours.NORMQUIT:
         sys.exit("PythOS has been quit.")
@@ -46,6 +48,7 @@ def gracefulShutdown(sig, frame):
 
 def stopCode(errorcode, origin, description):
     Screen.CLEAR()
+    log.addEntry(4, "sysdeps", f"Critical error encountered. Origin: {origin}, Error Code: {errorcode}, Description: {description}")
     key.keyboardInterruptBehaviour = key.ExitBehaviours.NORMQUIT
     input(f"""{Fore.RED}ERROR!{Style.RESET}
 PythOS ran into a critical error and can't recover.
@@ -59,3 +62,4 @@ Press {key.SysKey.CONTINUE} to quit the program.
 
 # Register the SIGINT signal (Ctrl+C) handler
 signal.signal(signal.SIGINT, gracefulShutdown)
+log.addEntry(0, "sysdeps", "Signal handler for SIGINT registered.")

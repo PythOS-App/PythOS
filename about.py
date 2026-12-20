@@ -1,6 +1,7 @@
 import ftxtdeps as ftd
 import templates
 import kbdhndlr as kbdh
+import logdeps as log
 
 def PythOSLicence():
     ftd.Screen.CLEAR()
@@ -689,16 +690,22 @@ def appLoop():
         toLearn = input("Select a module by index number to learn more about it: ").lower().strip()
 
         if "1" in toLearn or "pythos" in toLearn:
+            log.addEntry(0, "about", "User selected 'About PythOS'")
             PythOSLicence()
         elif "2" in toLearn or "anilib" in toLearn:
+            log.addEntry(0, "about", "User selected 'About anilib'")
             MITLicence("anilib", 2026, "Captain Awesome Jnr", "from the GitHub repository at https://github.com/captainawesomejnr/py-anilib")
         elif "3" in toLearn or "ftxtdeps" in toLearn:
+            log.addEntry(0, "about", "User selected 'About ftxtdeps'")
             MITLicence("ftxtdeps", 2026, "Captain Awesome Jnr", "from the GitHub repository at https://github.com/captainawesomejnr/fancytextlib")
         elif "4" in toLearn or "simpsymb" in toLearn:
+            log.addEntry(0, "about", "User selected 'About simpsymb'")
             MITLicence("simpsymb", 2026, "Captain Awesome Jnr", "from the GitHub repository at https://github.com/captainawesomejnr/simplesymbols")
         elif "5" in toLearn or "smathlib" in toLearn:
+            log.addEntry(0, "about", "User selected 'About smathlib'")
             MITLicence("smathlib", 2026, "Captain Awesome Jnr", "from the GitHub repository at https://github.com/captainawesomejnr/simplemathlib")
         elif "6" in toLearn or "exit" in toLearn:
+            log.addEntry(0, "about", "User selected 'Exit Help'")
             ftd.Screen.CLEAR()
             running = False
 

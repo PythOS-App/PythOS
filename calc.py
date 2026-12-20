@@ -3,6 +3,7 @@ import ftxtdeps as ftd
 import math
 import operator
 import time
+import logdeps as log
 
 # Supported operators mapped to their Python functions
 OPERATORS = {
@@ -62,20 +63,24 @@ def evaluate_node(node):
         func_name = node.id.lower()
         if func_name in CONSTANTS:
             return CONSTANTS[func_name]
+        log.addEntry(3, "calc", f"Unknown constant: '{node.id}'")
         raise ValueError(f"Unknown constant: '{node.id}'")
 
     # Handle mathematical function calls (e.g., sqrt(16), sin(pi / 2))
     elif isinstance(node, ast.Call):
         # Ensure it's a direct function call (like sqrt(x)) and not an attribute (like os.system())
         if not isinstance(node.func, ast.Name):
+            log.addEntry(3, "calc", "Invalid function call.")
             raise ValueError("Invalid function call.")
         
         func_name = node.func.id.lower()
         if func_name not in FUNCTIONS:
+            log.addEntry(3, "calc", f"Unsupported function: '{node.func.id}'")
             raise ValueError(f"Unsupported function: '{node.func.id}'")
         
         # Disallow keyword arguments (e.g., round(x, ndigits=2)) for simplicity and safety
         if node.keywords:
+            log.addEntry(3, "calc", "Keyword arguments are not supported.")
             raise ValueError("Keyword arguments are not supported.")
 
         # Evaluate each argument inside the parentheses recursively
@@ -83,6 +88,7 @@ def evaluate_node(node):
         return FUNCTIONS[func_name](*args)
 
     else:
+        log.addEntry(3, "calc", f"Unsupported operation or syntax: {ast.dump(node)}")
         raise ValueError("Unsupported operation or syntax.")
 
 def calculate(expression):
@@ -101,6 +107,7 @@ def appLoop():
         print(f"{ftd.Style.DIM}Type 'exit' to close.{ftd.Style.RESET}\n")
         
         user_input = input("> ").strip()
+        log.addEntry(1, "calc", f"User input: {user_input}")
         
         if user_input.lower() == 'exit':
             ftd.Screen.CLEAR()
@@ -121,13 +128,17 @@ def appLoop():
             input(f"{ftd.Style.DIM}Press Enter to continue...{ftd.Style.RESET}")
             
         except ZeroDivisionError:
+            log.addEntry(3, "calc", "Attempted division by zero.")
             input("Error: Cannot divide by zero. Press Enter...")
         except OverflowError:
+            log.addEntry(3, "calc", "Number too large to calculate.")
             input("Error: Number too large to calculate. Press Enter...")
         except ValueError as e:
             # Catches both custom syntax/function errors and math domain errors (like sqrt(-1))
+            log.addEntry(3, "calc", f"Value error: {e}")
             input(f"Error: {e}. Press Enter...")
         except (SyntaxError, TypeError):
+            log.addEntry(3, "calc", "Invalid mathematical expression.")
             input("Error: Invalid mathematical expression. Press Enter...")
 
 if __name__ == "__main__":
