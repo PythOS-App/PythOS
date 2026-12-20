@@ -1,36 +1,39 @@
-import json
-import os
+import logging
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-filePath = os.path.join(BASE_DIR, 'pythoslog.json')
+logging.basicConfig(
+    filename="pythos.log",
+    level=logging.DEBUG,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
 
-data = {}
-log = {}
+LEVEL_MAP = {
+    0: logging.DEBUG,
+    1: logging.INFO,
+    2: logging.WARNING,
+    3: logging.ERROR,
+    4: logging.CRITICAL,
+}
 
-def openLog():
-    try:
-        with open(filePath, 'r', encoding='utf-8') as file:
-            # Load the JSON data into a Python variable
-            appList = json.load(file)
-            return appList
-    except FileNotFoundError:
-        # If the file doesn't exist, create it with an empty dictionary
-        with open(filePath, 'w', encoding='utf-8') as file:
-            json.dump({}, file)
-        return {}
-    except json.decoder.JSONDecodeError:
-        # If the file is corrupted or not valid JSON, reset it to an empty dictionary
-        with open(filePath, 'w', encoding='utf-8') as file:
-            json.dump({}, file)
-        return {}
+def addEntry(severity: int, source: str, message: str):
+    if type(severity) is not int or not isinstance(message, str):
+        logging.error(f"Invalid types. Severity: {type(severity)}, Message: {type(message)}")
+        return
 
-def saveLog():
-    with open(filePath, "w") as file:
-        json.dump(data, file, indent=4)
-    openLog()
+    log_level = LEVEL_MAP.get(severity)
+    if log_level is None:
+        logging.error(f"Unknown severity level: {severity}. Message: {message}")
+        return
 
-def addEntry(cmd, description):
-    log[cmd] = description
-    saveLog()
+    logging.log(log_level, f"[{source}] {message}")
 
-openLog()
+def changeLogLevel(level: int):
+    if type(level) is not int:
+        logging.error(f"Invalid type for level. Expected int, got {type(level)}")
+        return
+
+    log_level = LEVEL_MAP.get(level)
+    if log_level is None:
+        logging.error(f"Unknown log level: {level}")
+        return
+
+    logging.getLogger().setLevel(log_level)
