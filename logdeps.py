@@ -1,7 +1,14 @@
 import logging
+from pathlib import Path
 
+# 1. Build path: <folder_containing_this_script>/logs/pythos.log
+LOG_DIR = Path(__file__).resolve().parent / "logs"
+LOG_DIR.mkdir(parents=True, exist_ok=True)  # Creates logs/ automatically if missing
+LOG_FILE = LOG_DIR / "pythos.log"
+
+# 2. Configure logging to write to logs/pythos.log
 logging.basicConfig(
-    filename="pythos.log",
+    filename=LOG_FILE,
     level=logging.DEBUG,
     format="%(asctime)s - %(levelname)s - %(message)s"
 )
