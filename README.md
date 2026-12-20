@@ -1,6 +1,9 @@
 # PythOS 👨🏻‍💻
 The newest way to use Python!
 
+> [!NOTE]
+> PythOS Alpha v2.0.0 betas are here! Check the `beta` branch for more up-to-date information regarding the new version.
+
 ## Requirments ✔️
 - Python 3.8.x or higher[^1], preferably the latest stable[^4] version from [the Python website's Downloads page](https://www.python.org/downloads/) (eg. ![PythOS README md VERSION MATTERS!!!](https://user-images.githubusercontent.com/90992828/190842302-e3ec8367-0e7d-43e6-8549-c4e94c2f07d3.PNG) ) The latest version of Python is 3.11.
 
