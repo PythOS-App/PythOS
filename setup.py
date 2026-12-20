@@ -46,8 +46,8 @@ while validFolder == False:
     root.withdraw()
 
     # Open the folder picker dialog and capture the selected path
-    #folder_path = filedialog.askdirectory(title="Select Install Folder")
-    folder_path = r"C:\Users\s1089491\PythOS"
+    folder_path = filedialog.askdirectory(title="Select Install Folder")
+    #folder_path = ""
     # Print or use the returned folder path
     if folder_path:
         print(f"Selected folder: {folder_path}")
@@ -76,7 +76,11 @@ try:
     with zipfile.ZipFile(source_zip_path, 'r') as zip_ref:
         zip_ref.extractall(folder_path)
     print(f"Successfully installed PythOS in: {folder_path}")
-    input(f"Press {SysKey.GO} to finish setup...")
+    input(f"Press {SysKey.GO} to launch PythOS...")
+    
+    sys.path.insert(0, folder_path)
+    import launch
+    launch.appLoop()
     
 except FileNotFoundError:
     SetupStopCode("ZipNotFound","setup",f"'source.zip' was not found in the script directory ({script_dir}).")
