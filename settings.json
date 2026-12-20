@@ -23,7 +23,7 @@
     {
         "identifier": "sys.usernamea",
         "friendlyName": "Username",
-        "state": "",
+        "state": "user",
         "datatype": "str",
         "modifiable": true
     }
